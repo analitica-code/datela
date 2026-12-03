@@ -9,15 +9,82 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Favicon (isotipo Datela BI) -->
+  <link rel="icon" type="image/png" href="favicon-datela-bi.png" />
 
   <!-- Phosphor Icons (CDN) -->
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
 
-  <!-- Google reCAPTCHA v2 -->
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <!-- Google reCAPTCHA v2: lo carga main.js en el idioma seleccionado (ES/EN) -->
 
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Estilos del EQUIPO dentro del index (van DESPUÉS de styles.css para que siempre ganen):
+       así el equipo se ve igual aunque falte styles.css o el navegador tenga uno viejo en caché -->
+  <style>
+    .team__slider-container { position: relative !important; display: flex !important; align-items: center !important; justify-content: center !important; gap: 30px !important; margin: 60px auto !important; max-width: 1200px !important; }
+    .team__slider { display: flex !important; flex-wrap: nowrap !important; overflow-x: hidden !important; width: 100% !important; scroll-behavior: smooth; }
+    .team__slide { min-width: 100% !important; max-width: 100% !important; flex-shrink: 0 !important; display: flex !important; justify-content: center !important; align-items: center !important; padding: 20px !important; box-sizing: border-box !important; }
+    .team__card { display: grid !important; grid-template-columns: 280px minmax(0, 1fr) !important; align-items: stretch !important; width: 100% !important; max-width: 900px !important; height: 500px !important; overflow: hidden !important; padding: 0 !important; gap: 0 !important; text-align: left !important; background: #F4F4F8 !important; border: 3px solid #3B3691 !important; border-radius: 24px !important; box-shadow: 0 15px 40px rgba(41,34,89,0.12) !important; box-sizing: border-box !important; font-family: 'Poppins', system-ui, -apple-system, sans-serif !important; }
+
+    /* Panel azul de analítica: ocupa todo el alto */
+    .team__visual { position: relative !important; overflow: hidden !important; height: 100% !important; width: 100% !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 18px !important; padding: 70px 24px 90px !important; box-sizing: border-box !important; text-align: center !important; color: #fff !important;
+      background: radial-gradient(circle at 85% 15%, rgba(242,74,25,0.45) 0%, transparent 45%), radial-gradient(circle at 10% 90%, rgba(59,54,145,0.9) 0%, transparent 55%), linear-gradient(160deg, #1A1540 0%, #292259 55%, #3B3691 100%) !important; }
+    .team__visual::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 280 120%27 preserveAspectRatio=%27none%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%270%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23F24A19%27 stop-opacity=%27.35%27/%3E%3Cstop offset=%271%27 stop-color=%27%23F24A19%27 stop-opacity=%270%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon fill=%27url(%23g)%27 points=%270,95 35,80 70,88 105,60 140,68 175,40 210,48 245,22 280,30 280,120 0,120%27/%3E%3Cpolyline fill=%27none%27 stroke=%27%23F24A19%27 stroke-width=%272.5%27 stroke-linejoin=%27round%27 points=%270,95 35,80 70,88 105,60 140,68 175,40 210,48 245,22 280,30%27/%3E%3Cg fill=%27%23fff%27%3E%3Ccircle cx=%27105%27 cy=%2760%27 r=%273%27/%3E%3Ccircle cx=%27175%27 cy=%2740%27 r=%273%27/%3E%3Ccircle cx=%27245%27 cy=%2722%27 r=%273.5%27/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 100%27%3E%3Cg stroke=%27%23fff%27 stroke-opacity=%27.28%27 stroke-width=%271%27%3E%3Cline x1=%2720%27 y1=%2720%27 x2=%2760%27 y2=%2745%27/%3E%3Cline x1=%2760%27 y1=%2745%27 x2=%27100%27 y2=%2718%27/%3E%3Cline x1=%2760%27 y1=%2745%27 x2=%2785%27 y2=%2782%27/%3E%3Cline x1=%2760%27 y1=%2745%27 x2=%2725%27 y2=%2778%27/%3E%3Cline x1=%27100%27 y1=%2718%27 x2=%2785%27 y2=%2782%27/%3E%3C/g%3E%3Cg fill=%27%23fff%27 fill-opacity=%27.55%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%273%27/%3E%3Ccircle cx=%27100%27 cy=%2718%27 r=%273%27/%3E%3Ccircle cx=%2785%27 cy=%2782%27 r=%273%27/%3E%3Ccircle cx=%2725%27 cy=%2778%27 r=%273%27/%3E%3C/g%3E%3Ccircle cx=%2760%27 cy=%2745%27 r=%275%27 fill=%27%23F24A19%27/%3E%3C/svg%3E"), linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-repeat: no-repeat, no-repeat, repeat, repeat; background-size: 100% 38%, 110px auto, 28px 28px, 28px 28px; background-position: left bottom, right 14px top 14px, 0 0, 0 0; }
+    .team__visual::after { content: none !important; }
+    .team__visual-bars { position: absolute !important; top: 22px; left: 22px; z-index: 1; display: flex !important; align-items: flex-end; gap: 4px; height: 44px; }
+    .team__visual-bars i { display: block; width: 7px; border-radius: 2px 2px 0 0; background: rgba(255,255,255,0.35); transform-origin: bottom; animation: dbiBars 2.8s ease-in-out infinite; }
+    .team__visual-bars i:nth-child(1) { height: 40%; } .team__visual-bars i:nth-child(2) { height: 65%; animation-delay: .2s; } .team__visual-bars i:nth-child(3) { height: 50%; animation-delay: .4s; }
+    .team__visual-bars i:nth-child(4) { height: 80%; animation-delay: .6s; } .team__visual-bars i:nth-child(5) { height: 70%; animation-delay: .8s; } .team__visual-bars i:nth-child(6) { height: 100%; animation-delay: 1s; background: #F24A19; }
+    @keyframes dbiBars { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.6); } }
+    .team__visual-kpi { position: absolute !important; left: 22px; bottom: 22px; z-index: 1; display: inline-flex !important; align-items: center; gap: 4px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; color: #fff; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); padding: 3px 10px; border-radius: 9999px; }
+    .team__visual-kpi i { color: #F24A19; }
+    .team__visual-icon { position: relative; z-index: 1; width: 110px; height: 110px; border-radius: 30px; display: flex !important; align-items: center; justify-content: center; font-size: 3.25rem; color: #fff !important; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+    .team__visual-icon i { color: #fff !important; }
+    .team__visual-role { position: relative; z-index: 1; max-width: 220px; font-size: 0.85rem; font-weight: 600; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; color: #fff !important; }
+
+    /* Zona del texto: fondo gris con motivos de datos y analítica */
+    .team__info { position: relative !important; height: 100% !important; box-sizing: border-box !important; padding: 44px 40px !important; overflow-y: auto !important; display: flex !important; flex-direction: column !important; justify-content: flex-start !important; gap: 14px !important; color: #333 !important;
+      background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 600 500%27%3E%3Cg fill=%27none%27 stroke=%27%23D9D9E4%27 stroke-width=%271.5%27%3E%3Cpolyline points=%2720,430 90,400 160,415 230,360 300,375 370,310 440,325 510,260 580,270%27/%3E%3Cpolyline stroke-dasharray=%275 6%27 points=%2720,455 90,440 160,445 230,420 300,425 370,395 440,400 510,370 580,372%27/%3E%3Ccircle cx=%27490%27 cy=%2795%27 r=%2755%27 stroke-width=%2714%27 stroke-dasharray=%27120 400%27/%3E%3Ccircle cx=%27490%27 cy=%2795%27 r=%2755%27 stroke=%27%23E8E8EF%27 stroke-width=%2714%27 stroke-dasharray=%270 120 225 400%27/%3E%3C/g%3E%3Cg fill=%27%23E1E1EA%27%3E%3Crect x=%27400%27 y=%27190%27 width=%2714%27 height=%2740%27 rx=%272%27/%3E%3Crect x=%27420%27 y=%27170%27 width=%2714%27 height=%2760%27 rx=%272%27/%3E%3Crect x=%27440%27 y=%27185%27 width=%2714%27 height=%2745%27 rx=%272%27/%3E%3Crect x=%27460%27 y=%27150%27 width=%2714%27 height=%2780%27 rx=%272%27/%3E%3Crect x=%27480%27 y=%27160%27 width=%2714%27 height=%2770%27 rx=%272%27/%3E%3Crect x=%27500%27 y=%27135%27 width=%2714%27 height=%2795%27 rx=%272%27/%3E%3C/g%3E%3Cg fill=%27%23D9D9E4%27%3E%3Ccircle cx=%2790%27 cy=%27400%27 r=%274%27/%3E%3Ccircle cx=%27230%27 cy=%27360%27 r=%274%27/%3E%3Ccircle cx=%27370%27 cy=%27310%27 r=%274%27/%3E%3Ccircle cx=%27510%27 cy=%27260%27 r=%274%27/%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%273%27/%3E%3Ccircle cx=%2795%27 cy=%2740%27 r=%273%27/%3E%3Ccircle cx=%27120%27 cy=%2775%27 r=%273%27/%3E%3Ccircle cx=%27150%27 cy=%2750%27 r=%273%27/%3E%3Ccircle cx=%2780%27 cy=%2795%27 r=%273%27/%3E%3C/g%3E%3Cg stroke=%27%23E1E1EA%27 stroke-width=%271%27%3E%3Cline x1=%2760%27 y1=%2760%27 x2=%2795%27 y2=%2740%27/%3E%3Cline x1=%2795%27 y1=%2740%27 x2=%27150%27 y2=%2750%27/%3E%3Cline x1=%2795%27 y1=%2740%27 x2=%27120%27 y2=%2775%27/%3E%3Cline x1=%27120%27 y1=%2775%27 x2=%2780%27 y2=%2795%27/%3E%3Cline x1=%2760%27 y1=%2760%27 x2=%2780%27 y2=%2795%27/%3E%3C/g%3E%3C/svg%3E") right bottom / 100% auto no-repeat, linear-gradient(rgba(41,34,89,0.035) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(41,34,89,0.035) 1px, transparent 1px) 0 0 / 24px 24px, #F4F4F8 !important; }
+    .team__info::before, .team__info::after { content: '' !important; display: block !important; margin-block: auto !important; }
+    .team__info > * { position: relative; z-index: 1; }
+    .team__name { margin: 0 !important; font-size: 1.6rem !important; font-weight: 700 !important; line-height: 1.3 !important; color: #292259 !important; font-style: normal !important; }
+    .team__name:empty { display: none !important; }
+    .team__role { margin: 0 !important; padding-bottom: 14px !important; width: fit-content; font-size: 0.9rem !important; font-weight: 700 !important; letter-spacing: 2px !important; text-transform: uppercase; color: #F24A19 !important; border-bottom: 2px solid #F24A19 !important; }
+    .team__bio { margin: 0 !important; font-size: 0.9rem !important; line-height: 1.8 !important; color: #4A4A5A !important; font-style: normal !important; }
+    .team__social { display: flex !important; justify-content: flex-start !important; gap: 15px; margin-top: 6px; }
+    .team__social .social-link { display: inline-flex !important; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #fff !important; border: 2px solid #DDDDE8 !important; color: #292259 !important; font-size: 1.2rem; text-decoration: none; }
+    .team__social .social-link:hover { background: #F24A19 !important; border-color: #F24A19 !important; color: #fff !important; }
+
+    .team__nav-btn { flex-shrink: 0; width: 55px !important; height: 55px !important; border: none !important; outline-offset: 3px; border-radius: 50% !important; background: #F24A19 !important; color: #fff !important; font-size: 1.5rem; cursor: pointer; display: flex !important; align-items: center; justify-content: center; z-index: 10; box-shadow: 0 5px 15px rgba(242,74,25,0.3); }
+    .team__nav-btn:hover { background: #3B3691 !important; }
+
+    @media (max-width: 1024px) {
+      .team__card { grid-template-columns: 240px minmax(0, 1fr) !important; height: 460px !important; max-width: 800px !important; }
+      .team__info { padding: 32px 28px !important; }
+      .team__name { font-size: 1.4rem !important; }
+      .team__bio { font-size: 0.85rem !important; line-height: 1.6 !important; }
+    }
+    @media (max-width: 768px) {
+      .team__slider-container { gap: 0 !important; margin: 40px 0 !important; }
+      .team__card { grid-template-columns: 110px minmax(0, 1fr) !important; height: 480px !important; max-width: 100% !important; }
+      .team__visual { padding: 12px 8px !important; }
+      .team__visual-role, .team__visual-kpi, .team__visual-bars { display: none !important; }
+      .team__visual-icon { width: 64px; height: 64px; font-size: 2rem; border-radius: 18px; }
+      .team__info { padding: 20px !important; }
+      .team__name { font-size: 1.15rem !important; }
+      .team__role { font-size: 0.75rem !important; letter-spacing: 1px !important; }
+      .team__bio { font-size: 0.78rem !important; line-height: 1.5 !important; }
+      .team__nav-btn { position: absolute !important; top: calc(50% - 22px); width: 42px !important; height: 42px !important; font-size: 1.2rem; }
+      .team__nav-btn--prev { left: 2px; }
+      .team__nav-btn--next { right: 2px; }
+      .team__slide { padding: 8px !important; }
+    }
+  </style>
 </head>
 <body>     
 
@@ -29,7 +96,7 @@
   <div class="container navbar__inner">
     <!-- Logo en la raíz -->
     <a href="#" class="navbar__logo" aria-label="Datela BI - Inicio">
-      <img src="DatelaBI.JPG" alt="Datela BI" class="navbar__logo-img" style="display: block; height: 50px; width: auto; object-fit: contain;">
+      <img src="logo-datela-bi-blanco.png" alt="Datela BI" class="navbar__logo-img" width="191" height="50">
     </a>
 
     <nav class="navbar__links" id="navLinks">
@@ -41,9 +108,9 @@
 
     <div class="navbar__controls">
       <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Selector de idioma">
-        <button class="lang-btn active" data-lang="es" aria-pressed="true" onclick="setLanguage('es')">ES</button>
+        <button class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
         <span class="lang-divider" aria-hidden="true">|</span>
-        <button class="lang-btn" data-lang="en" aria-pressed="false" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
       </div>
       <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
@@ -193,12 +260,12 @@ fidelizar clientes e incrementar la participación en el mercado.
           </button>
           <div class="accordion__panel" id="acc-4" role="region" aria-labelledby="acc-btn-4" hidden>
             <div class="accordion__body" data-i18n="acc.body4">
-              <ul style="list-style: none; padding: 0;">
-                <li style="margin-bottom: 15px;"><strong>• Innovación:</strong> Promovemos el uso de nuevas tecnologías y metodologías para generar soluciones analíticas de alto impacto.</li>
-                <li style="margin-bottom: 15px;"><strong>• Integridad:</strong> Actuamos con ética, transparencia y responsabilidad en el manejo de la información y en nuestras relaciones comerciales.</li>
-                <li style="margin-bottom: 15px;"><strong>• Orientación al cliente:</strong> Comprendemos las necesidades de cada organización para ofrecer soluciones analíticas que generen valor real.</li>
-                <li style="margin-bottom: 15px;"><strong>• Excelencia:</strong> Buscamos altos estándares de calidad en cada proyecto, servicio y solución tecnológica que desarrollamos.</li>
-                <li style="margin-bottom: 15px;"><strong>• Aprendizaje continuo:</strong> Fomentamos la actualización permanente en tecnologías de datos, analítica e inteligencia artificial.</li>
+              <ul>
+                <li><strong>• Innovación:</strong> Promovemos el uso de nuevas tecnologías y metodologías para generar soluciones analíticas de alto impacto.</li>
+                <li><strong>• Integridad:</strong> Actuamos con ética, transparencia y responsabilidad en el manejo de la información y en nuestras relaciones comerciales.</li>
+                <li><strong>• Orientación al cliente:</strong> Comprendemos las necesidades de cada organización para ofrecer soluciones analíticas que generen valor real.</li>
+                <li><strong>• Excelencia:</strong> Buscamos altos estándares de calidad en cada proyecto, servicio y solución tecnológica que desarrollamos.</li>
+                <li><strong>• Aprendizaje continuo:</strong> Fomentamos la actualización permanente en tecnologías de datos, analítica e inteligencia artificial.</li>
                 <li><strong>• Colaboración:</strong> Promovemos el trabajo en equipo y la cooperación con clientes y aliados estratégicos.</li>
               </ul>
             </div>
@@ -232,12 +299,12 @@ fidelizar clientes e incrementar la participación en el mercado.
           </button>
           <div class="accordion__panel" id="acc-6" role="region" aria-labelledby="acc-btn-6" hidden>
             <div class="accordion__body" data-i18n="acc.body6">
-              <ul style="list-style: none; padding: 0;">
-                <li style="margin-bottom: 15px;"><strong>• Inteligencia de Negocios (Business Intelligence):</strong> Diseño e implementación de plataformas de BI para la visualización y análisis de información empresarial mediante tableros de control e indicadores estratégicos.</li>
-                <li style="margin-bottom: 15px;"><strong>• Analítica de datos y analítica avanzada:</strong> Análisis descriptivo, predictivo y prescriptivo para apoyar la toma de decisiones basadas en datos.</li>
-                <li style="margin-bottom: 15px;"><strong>• Inteligencia Artificial aplicada a negocios:</strong> Desarrollo de modelos de aprendizaje automático y automatización de procesos analíticos para mejorar la eficiencia empresarial.</li>
-                <li style="margin-bottom: 15px;"><strong>• Ingeniería y gestión de datos:</strong> Integración, procesamiento y gestión de grandes volúmenes de datos provenientes de múltiples fuentes.</li>
-                <li style="margin-bottom: 15px;"><strong>• Desarrollo de software analítico:</strong> Diseño y desarrollo de soluciones tecnológicas personalizadas para la explotación y análisis de datos.</li>
+              <ul>
+                <li><strong>• Inteligencia de Negocios (Business Intelligence):</strong> Diseño e implementación de plataformas de BI para la visualización y análisis de información empresarial mediante tableros de control e indicadores estratégicos.</li>
+                <li><strong>• Analítica de datos y analítica avanzada:</strong> Análisis descriptivo, predictivo y prescriptivo para apoyar la toma de decisiones basadas en datos.</li>
+                <li><strong>• Inteligencia Artificial aplicada a negocios:</strong> Desarrollo de modelos de aprendizaje automático y automatización de procesos analíticos para mejorar la eficiencia empresarial.</li>
+                <li><strong>• Ingeniería y gestión de datos:</strong> Integración, procesamiento y gestión de grandes volúmenes de datos provenientes de múltiples fuentes.</li>
+                <li><strong>• Desarrollo de software analítico:</strong> Diseño y desarrollo de soluciones tecnológicas personalizadas para la explotación y análisis de datos.</li>
                 <li><strong>• Consultoría y asesoría en analítica empresarial:</strong> Acompañamiento estratégico a empresas en procesos de transformación digital y cultura de datos.</li>
               </ul>
             </div>
@@ -309,12 +376,12 @@ fidelizar clientes e incrementar la participación en el mercado.
 <section id="equipo" class="section section--light">
   <div class="container">
     <div class="section__header animate-on-scroll">
-      <span class="section__label" data-i18n="team.our_team">Las personas</span>
-      <h2 class="section__title" data-i18n="team.title">Equipo</h2>
+      <span class="section__label" data-i18n="team.our_team">Nuestro equipo</span>
+      <h2 class="section__title" data-i18n="team.title">Conoce a nuestros expertos</h2>
     </div>
 
     <div class="team__slider-container animate-on-scroll">
-      <button class="team__nav-btn team__nav-btn--prev" id="teamPrev" aria-label="Anterior">
+      <button class="team__nav-btn team__nav-btn--prev" id="teamPrev" aria-label="Anterior" data-i18n-aria="team.prev">
         <i class="ph ph-caret-left"></i>
       </button>
 
@@ -322,13 +389,16 @@ fidelizar clientes e incrementar la participación en el mercado.
         <!-- INTEGRANTE 1: ROQUE MALDONADO -->
         <div class="team__slide">
           <div class="team__card">
-            <div class="team__photo-wrap">
-              <img src="WhatsApp%20Image%202026-06-25%20at%2020.45.55.jpeg" alt="Roque Maldonado" class="team__photo">
+            <div class="team__visual" aria-hidden="true">
+              <span class="team__visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="team__visual-kpi"><i class="ph ph-trend-up"></i> KPI</span>
+              <span class="team__visual-icon"><i class="ph-duotone ph-compass"></i></span>
+              <span class="team__visual-role" data-i18n="team.roque_maldonado_role">Fundador & CEO</span>
             </div>
             <div class="team__info">
               <h3 class="team__name" data-i18n="team.roque_maldonado_name">Ing. Roque Maldonado Insignares</h3>
               <span class="team__role" data-i18n="team.roque_maldonado_role">Fundador & CEO</span>
-              <p class="team__bio" data-i18n="team.ceo_bio">Ingeniero de Sistemas, especialista Gerencia en Sistemas de Información, científico de Datos MinTIC, Lider IA, arquitecto de soluciones enfocado en la orquestación de ecosistemas autónomos de decisión y la democratización analítica.</p>
+              <p class="team__bio" data-i18n="team.ceo_bio">ROQUE MALDONADO INSIGNARES. Barranquilla. Ingeniero de Sistemas, especialista en Gerencia de Sistemas de Información, científico de datos MinTIC, líder en IA y arquitecto de soluciones autónomas de decisión. CEO fundador de Datela BI S.A.S. y líder de Data Inspirers Community. Cuenta con 32 años de experiencia empresarial, más de 21 años como docente universitario y una sólida trayectoria en Business Intelligence, transformación analítica, migración a la nube y cultura data-driven. Actualmente se desempeña como Director Nacional de BI en Olímpica S.A., donde ha liderado proyectos de optimización del abastecimiento, automatización, inteligencia competitiva de precios y analítica avanzada. Es experto en ecosistemas Qlik, AWS, Apache Airflow, procesos ETL, modelos RFM, Churn, agentes de IA, lenguaje natural e ingeniería de prompts.</p>
               <div class="team__social">
                 <a href="#" class="social-link"><i class="ph-fill ph-linkedin-logo"></i></a>
               </div>
@@ -339,11 +409,16 @@ fidelizar clientes e incrementar la participación en el mercado.
         <!-- INTEGRANTE 2 -->
         <div class="team__slide">
           <div class="team__card">
-            <div class="team__photo-wrap"><img src="placeholder_2.jpeg" alt="Miembro 2" class="team__photo"></div>
+            <div class="team__visual" aria-hidden="true">
+              <span class="team__visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="team__visual-kpi"><i class="ph ph-trend-up"></i> KPI</span>
+              <span class="team__visual-icon"><i class="ph-duotone ph-cloud"></i></span>
+              <span class="team__visual-role" data-i18n="team.member_2_role">Data Scientist & Cloud Architect</span>
+            </div>
             <div class="team__info">
-              <h3 class="team__name" data-i18n="team.member_2_name"> </h3>
+              <h3 class="team__name" data-i18n="team.member_2_name"><!-- ESCRIBE AQUÍ EL NOMBRE DEL INTEGRANTE 2 --></h3>
               <span class="team__role" data-i18n="team.member_2_role">Data Scientist & Cloud Architect</span>
-              <p class="team__bio" data-i18n="team.member_2_bio">Magíster en Ciencia de Datos. Especializado en la definición de arquitecturas corporativas (Data Lake, Data Lakehouse) alineadas a la estrategia de negocio. Expertise: Ecosistema AWS (S3, Glue, Redshift, Athena, SageMaker, Bedrock), PySpark, y ClickHouse. Databricks</p>
+              <p class="team__bio" data-i18n="team.member_2_bio">Magíster en Ciencia de Datos. Especializado en la definición de arquitecturas corporativas (Data Lake, Data Lakehouse) alineadas a la estrategia de negocio. Expertise: Ecosistema AWS (S3, Glue, Redshift, Athena, SageMaker, Bedrock), PySpark, ClickHouse y Databricks.</p>
               <div class="team__social"><a href="#" class="social-link"><i class="ph-fill ph-linkedin-logo"></i></a></div>
             </div>
           </div>
@@ -352,9 +427,14 @@ fidelizar clientes e incrementar la participación en el mercado.
         <!-- INTEGRANTE 3 -->
         <div class="team__slide">
           <div class="team__card">
-            <div class="team__photo-wrap"><img src="placeholder_3.jpeg" alt="Miembro 3" class="team__photo"></div>
+            <div class="team__visual" aria-hidden="true">
+              <span class="team__visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="team__visual-kpi"><i class="ph ph-trend-up"></i> KPI</span>
+              <span class="team__visual-icon"><i class="ph-duotone ph-database"></i></span>
+              <span class="team__visual-role" data-i18n="team.member_3_role">DATA ENGINEER</span>
+            </div>
             <div class="team__info">
-              <h3 class="team__name" data-i18n="team.member_3_name"> </h3>
+              <h3 class="team__name" data-i18n="team.member_3_name"><!-- ESCRIBE AQUÍ EL NOMBRE DEL INTEGRANTE 3 --></h3>
               <span class="team__role" data-i18n="team.member_3_role">DATA ENGINEER</span>
               <p class="team__bio" data-i18n="team.member_3_bio">Especialista en la resolución de problemas complejos de integración de datos, modelamiento dimensional y diseño de infraestructuras Datalakehouse. Expertise: GCP, AWS (Step Functions, Glue), Apache Airflow, Python avanzado, PySpark, PostgreSQL y Redshift</p>
               <div class="team__social"><a href="#" class="social-link"><i class="ph-fill ph-linkedin-logo"></i></a></div>
@@ -365,9 +445,14 @@ fidelizar clientes e incrementar la participación en el mercado.
         <!-- INTEGRANTE 4 -->
         <div class="team__slide">
           <div class="team__card">
-            <div class="team__photo-wrap"><img src="placeholder_4.jpeg" alt="Miembro 4" class="team__photo"></div>
+            <div class="team__visual" aria-hidden="true">
+              <span class="team__visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="team__visual-kpi"><i class="ph ph-trend-up"></i> KPI</span>
+              <span class="team__visual-icon"><i class="ph-duotone ph-tree-structure"></i></span>
+              <span class="team__visual-role" data-i18n="team.member_4_role">INGENIERO DE DATOS</span>
+            </div>
             <div class="team__info">
-              <h3 class="team__name" data-i18n="team.member_4_name"> </h3>
+              <h3 class="team__name" data-i18n="team.member_4_name"><!-- ESCRIBE AQUÍ EL NOMBRE DEL INTEGRANTE 4 --></h3>
               <span class="team__role" data-i18n="team.member_4_role">INGENIERO DE DATOS</span>
               <p class="team__bio" data-i18n="team.member_4_bio">Arquitecto de Soluciones BI con más de 20 años de experiencia en el ciclo de vida del software y la analítica. Experto en el diseño de procesos ETL, pipelines en la nube y el despliegue de soluciones basadas en agentes de inteligencia artificial para la toma de decisiones.</p>
               <div class="team__social"><a href="#" class="social-link"><i class="ph-fill ph-linkedin-logo"></i></a></div>
@@ -378,9 +463,14 @@ fidelizar clientes e incrementar la participación en el mercado.
         <!-- INTEGRANTE 5 -->
         <div class="team__slide">
           <div class="team__card">
-            <div class="team__photo-wrap"><img src="placeholder_5.jpeg" alt="Miembro 5" class="team__photo"></div>
+            <div class="team__visual" aria-hidden="true">
+              <span class="team__visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="team__visual-kpi"><i class="ph ph-trend-up"></i> KPI</span>
+              <span class="team__visual-icon"><i class="ph-duotone ph-hard-drives"></i></span>
+              <span class="team__visual-role" data-i18n="team.member_5_role">Data Infrastructure & Analytic Engineer</span>
+            </div>
             <div class="team__info">
-              <h3 class="team__name" data-i18n="team.member_5_name"> </h3>
+              <h3 class="team__name" data-i18n="team.member_5_name"><!-- ESCRIBE AQUÍ EL NOMBRE DEL INTEGRANTE 5 --></h3>
               <span class="team__role" data-i18n="team.member_5_role">Data Infrastructure & Analytic Engineer</span>
               <p class="team__bio" data-i18n="team.member_5_bio">Ingeniero Industrial con 10+ años combinando análisis de datos, desarrollo de software y construcción de infraestructuras escalables y seguras. Expertise: Apache Airflow, Docker, Modelado DB, Python (Pandas, Flask, Django), SAP SQL DWH y Business Intelligence (Qlik, Power BI)</p>
               <div class="team__social"><a href="#" class="social-link"><i class="ph-fill ph-linkedin-logo"></i></a></div>
@@ -391,9 +481,14 @@ fidelizar clientes e incrementar la participación en el mercado.
         <!-- INTEGRANTE 6 -->
         <div class="team__slide">
           <div class="team__card">
-            <div class="team__photo-wrap"><img src="placeholder_6.jpeg" alt="Miembro 6" class="team__photo"></div>
+            <div class="team__visual" aria-hidden="true">
+              <span class="team__visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="team__visual-kpi"><i class="ph ph-trend-up"></i> KPI</span>
+              <span class="team__visual-icon"><i class="ph-duotone ph-flow-arrow"></i></span>
+              <span class="team__visual-role" data-i18n="team.member_6_role">DATA ENGINEER</span>
+            </div>
             <div class="team__info">
-              <h3 class="team__name" data-i18n="team.member_6_name"> </h3>
+              <h3 class="team__name" data-i18n="team.member_6_name"><!-- ESCRIBE AQUÍ EL NOMBRE DEL INTEGRANTE 6 --></h3>
               <span class="team__role" data-i18n="team.member_6_role">DATA ENGINEER</span>
               <p class="team__bio" data-i18n="team.member_6_bio">Enfocado en la orquestación de DataLakes, despliegue de data pipelines y procesamiento ETL para ingesta masiva de datos y modelos ML. Expertise: Apache Nifi, Apache Airflow, Google Cloud Platform, SQL, Python y creación de tableros analíticos multidimensionales.</p>
               <div class="team__social"><a href="#" class="social-link"><i class="ph-fill ph-linkedin-logo"></i></a></div>
@@ -404,9 +499,14 @@ fidelizar clientes e incrementar la participación en el mercado.
         <!-- INTEGRANTE 7 -->
         <div class="team__slide">
           <div class="team__card">
-            <div class="team__photo-wrap"><img src="placeholder_7.jpeg" alt="Miembro 7" class="team__photo"></div>
+            <div class="team__visual" aria-hidden="true">
+              <span class="team__visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="team__visual-kpi"><i class="ph ph-trend-up"></i> KPI</span>
+              <span class="team__visual-icon"><i class="ph-duotone ph-truck"></i></span>
+              <span class="team__visual-role" data-i18n="team.member_7_role">LOGISTICS & BI SPECIALIST</span>
+            </div>
             <div class="team__info">
-              <h3 class="team__name" data-i18n="team.member_7_name"> </h3>
+              <h3 class="team__name" data-i18n="team.member_7_name"><!-- ESCRIBE AQUÍ EL NOMBRE DEL INTEGRANTE 7 --></h3>
               <span class="team__role" data-i18n="team.member_7_role">LOGISTICS & BI SPECIALIST</span>
               <p class="team__bio" data-i18n="team.member_7_bio">Ingeniero Industrial con 7+ años liderando procesos estratégicos de abastecimiento, diseño de KPIs logísticos y análisis financiero (P&L). Expertise: Implementación integral en Power BI, Qlik Sense, modelos Demand Driven, automatización VBA y analítica comercial Data-Driven.</p>
               <div class="team__social"><a href="#" class="social-link"><i class="ph-fill ph-linkedin-logo"></i></a></div>
@@ -417,11 +517,16 @@ fidelizar clientes e incrementar la participación en el mercado.
         <!-- INTEGRANTE 8 -->
         <div class="team__slide">
           <div class="team__card">
-            <div class="team__photo-wrap"><img src="placeholder_8.jpeg" alt="Miembro 8" class="team__photo"></div>
+            <div class="team__visual" aria-hidden="true">
+              <span class="team__visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="team__visual-kpi"><i class="ph ph-trend-up"></i> KPI</span>
+              <span class="team__visual-icon"><i class="ph-duotone ph-chart-bar"></i></span>
+              <span class="team__visual-role" data-i18n="team.member_8_role">Senior Qlik developer & BI Consulting</span>
+            </div>
             <div class="team__info">
-              <h3 class="team__name" data-i18n="team.member_8_name"> </h3>
+              <h3 class="team__name" data-i18n="team.member_8_name"><!-- ESCRIBE AQUÍ EL NOMBRE DEL INTEGRANTE 8 --></h3>
               <span class="team__role" data-i18n="team.member_8_role">Senior Qlik developer & BI Consulting</span>
-              <p class="team__bio" data-i18n="team.member_8_bio">Ingeniero sistemas especialista en laconstrucción de soluciones analíticas escalables para operaciones de retail farmacéutico de alto volumen y prevención de pérdidas. Expertise: Qlik Sense (On-Premise & Cloud), NPrinting, Qlik Script, Set Analysis, Arquitectura QVD, SQL Server y Data Warehousing.</p>
+              <p class="team__bio" data-i18n="team.member_8_bio">Ingeniero sistemas especialista en la construcción de soluciones analíticas escalables para operaciones de retail farmacéutico de alto volumen y prevención de pérdidas. Expertise: Qlik Sense (On-Premise & Cloud), NPrinting, Qlik Script, Set Analysis, Arquitectura QVD, SQL Server y Data Warehousing.</p>
               <div class="team__social"><a href="#" class="social-link"><i class="ph-fill ph-linkedin-logo"></i></a></div>
             </div>
           </div>
@@ -430,9 +535,14 @@ fidelizar clientes e incrementar la participación en el mercado.
         <!-- INTEGRANTE 9 -->
         <div class="team__slide">
           <div class="team__card">
-            <div class="team__photo-wrap"><img src="placeholder_9.jpeg" alt="Miembro 9" class="team__photo"></div>
+            <div class="team__visual" aria-hidden="true">
+              <span class="team__visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="team__visual-kpi"><i class="ph ph-trend-up"></i> KPI</span>
+              <span class="team__visual-icon"><i class="ph-duotone ph-table"></i></span>
+              <span class="team__visual-role" data-i18n="team.member_9_role">DB ADMIN & DATA ANALYST</span>
+            </div>
             <div class="team__info">
-              <h3 class="team__name" data-i18n="team.member_9_name"> </h3>
+              <h3 class="team__name" data-i18n="team.member_9_name"><!-- ESCRIBE AQUÍ EL NOMBRE DEL INTEGRANTE 9 --></h3>
               <span class="team__role" data-i18n="team.member_9_role">DB ADMIN & DATA ANALYST</span>
               <p class="team__bio" data-i18n="team.member_9_bio">Ingeniero de Sistemas enfocado en la administración, transformación y optimización de bases de datos para programas de fidelización y métricas comerciales. Expertise: Qlik Sense Enterprise, MySQL, ClickHouse, MongoDB, Python, automatización de procesos y Dashboards estratégicos.</p>
               <div class="team__social"><a href="#" class="social-link"><i class="ph-fill ph-linkedin-logo"></i></a></div>
@@ -443,11 +553,16 @@ fidelizar clientes e incrementar la participación en el mercado.
         <!-- INTEGRANTE 10 -->
         <div class="team__slide">
           <div class="team__card">
-            <div class="team__photo-wrap"><img src="placeholder_10.jpeg" alt="Miembro 10" class="team__photo"></div>
+            <div class="team__visual" aria-hidden="true">
+              <span class="team__visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="team__visual-kpi"><i class="ph ph-trend-up"></i> KPI</span>
+              <span class="team__visual-icon"><i class="ph-duotone ph-chart-pie-slice"></i></span>
+              <span class="team__visual-role" data-i18n="team.member_10_role">Data Engineer Jr & BI</span>
+            </div>
             <div class="team__info">
-              <h3 class="team__name" data-i18n="team.member_10_name"> </h3>
+              <h3 class="team__name" data-i18n="team.member_10_name"><!-- ESCRIBE AQUÍ EL NOMBRE DEL INTEGRANTE 10 --></h3>
               <span class="team__role" data-i18n="team.member_10_role">Data Engineer Jr & BI</span>
-              <p class="team__bio" data-i18n="team.member_10_bio">Ingeniera de Sistemas enfocada en la calidad de los datos, el desarrollo de dashboards interactivos y el apoyo técnico en inteligencia artificial. Expertise: Power BI, PostgreSQL, MySQL, integración de datos con Python, N8N y estructuración dereportes ejecutivos.</p>
+              <p class="team__bio" data-i18n="team.member_10_bio">Ingeniera de Sistemas enfocada en la calidad de los datos, el desarrollo de dashboards interactivos y el apoyo técnico en inteligencia artificial. Expertise: Power BI, PostgreSQL, MySQL, integración de datos con Python, N8N y estructuración de reportes ejecutivos.</p>
               <div class="team__social"><a href="#" class="social-link"><i class="ph-fill ph-linkedin-logo"></i></a></div>
             </div>
           </div>
@@ -456,9 +571,14 @@ fidelizar clientes e incrementar la participación en el mercado.
         <!-- INTEGRANTE 11 -->
         <div class="team__slide">
           <div class="team__card">
-            <div class="team__photo-wrap"><img src="placeholder_11.jpeg" alt="Miembro 11" class="team__photo"></div>
+            <div class="team__visual" aria-hidden="true">
+              <span class="team__visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="team__visual-kpi"><i class="ph ph-trend-up"></i> KPI</span>
+              <span class="team__visual-icon"><i class="ph-duotone ph-briefcase"></i></span>
+              <span class="team__visual-role" data-i18n="team.member_11_role">BI Engineer & MBA</span>
+            </div>
             <div class="team__info">
-              <h3 class="team__name" data-i18n="team.member_11_name"> </h3>
+              <h3 class="team__name" data-i18n="team.member_11_name"><!-- ESCRIBE AQUÍ EL NOMBRE DEL INTEGRANTE 11 --></h3>
               <span class="team__role" data-i18n="team.member_11_role">BI Engineer & MBA</span>
               <p class="team__bio" data-i18n="team.member_11_bio">Ingeniero en Sistemas, Magíster en Administración de Negocios (MBA) con énfasis en Business Intelligence y Big Data, y Especialista en Gerencia de TI. Destacado por su capacidad para liderar la cultura de datos empresarial mediante la automatización de procesos operativos, gestión de pipelines ETL y el desarrollo de estrategias analíticas a largo plazo.</p>
               <div class="team__social"><a href="#" class="social-link"><i class="ph-fill ph-linkedin-logo"></i></a></div>
@@ -469,9 +589,14 @@ fidelizar clientes e incrementar la participación en el mercado.
         <!-- INTEGRANTE 12 -->
         <div class="team__slide">
           <div class="team__card">
-            <div class="team__photo-wrap"><img src="placeholder_12.jpeg" alt="Miembro 12" class="team__photo"></div>
+            <div class="team__visual" aria-hidden="true">
+              <span class="team__visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="team__visual-kpi"><i class="ph ph-trend-up"></i> KPI</span>
+              <span class="team__visual-icon"><i class="ph-duotone ph-brain"></i></span>
+              <span class="team__visual-role" data-i18n="team.member_12_role">DATA ENGINEER & DATA SCIENTIST</span>
+            </div>
             <div class="team__info">
-              <h3 class="team__name" data-i18n="team.member_12_name"> </h3>
+              <h3 class="team__name" data-i18n="team.member_12_name"><!-- ESCRIBE AQUÍ EL NOMBRE DEL INTEGRANTE 12 --></h3>
               <span class="team__role" data-i18n="team.member_12_role">DATA ENGINEER & DATA SCIENTIST</span>
               <p class="team__bio" data-i18n="team.member_12_bio">MSc Data Science con trayectoria en mercados internacionales. Especialista en la orquestación de capas de ingesta escalables, construcción de pipelines ELT de extremo a extremo y el despliegue de productos de IA como aplicaciones RAG (Retrieval-Augmented Generation) en entornos productivos.</p>
               <div class="team__social"><a href="#" class="social-link"><i class="ph-fill ph-linkedin-logo"></i></a></div>
@@ -482,9 +607,14 @@ fidelizar clientes e incrementar la participación en el mercado.
         <!-- INTEGRANTE 13 -->
         <div class="team__slide">
           <div class="team__card">
-            <div class="team__photo-wrap"><img src="placeholder_13.jpeg" alt="Miembro 13" class="team__photo"></div>
+            <div class="team__visual" aria-hidden="true">
+              <span class="team__visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="team__visual-kpi"><i class="ph ph-trend-up"></i> KPI</span>
+              <span class="team__visual-icon"><i class="ph-duotone ph-presentation-chart"></i></span>
+              <span class="team__visual-role" data-i18n="team.member_13_role">Analista de Negocios BI</span>
+            </div>
             <div class="team__info">
-              <h3 class="team__name" data-i18n="team.member_13_name"> </h3>
+              <h3 class="team__name" data-i18n="team.member_13_name"><!-- ESCRIBE AQUÍ EL NOMBRE DEL INTEGRANTE 13 --></h3>
               <span class="team__role" data-i18n="team.member_13_role">Analista de Negocios BI</span>
               <p class="team__bio" data-i18n="team.member_13_bio">Ingeniero Industrial y MSc Ciencia de Datos con más de 5 años de experiencia en BI, análisis de datos y gestión de proyectos I+D. Especialista en la creación de soluciones analíticas en la nube, optimización ETL y transformación de grandes volúmenes de datos en insights estratégicos, con visión IA y programación agéntica.</p>
               <div class="team__social"><a href="#" class="social-link"><i class="ph-fill ph-linkedin-logo"></i></a></div>
@@ -494,7 +624,7 @@ fidelizar clientes e incrementar la participación en el mercado.
 
       </div>
 
-      <button class="team__nav-btn team__nav-btn--next" id="teamNext" aria-label="Siguiente">
+      <button class="team__nav-btn team__nav-btn--next" id="teamNext" aria-label="Siguiente" data-i18n-aria="team.next">
         <i class="ph ph-caret-right"></i>
       </button>
     </div>
@@ -526,32 +656,28 @@ fidelizar clientes e incrementar la participación en el mercado.
       <div class="marquee__item">
         <img src="Logo%20Datecsa%202.png"
              alt="Logo Datecsa"
-             class="partner-logo"
-             style="max-height: 80px; width: auto; display: block; margin: 0 auto;">
+             class="partner-logo">
       </div>
 
       <!-- Logo: Ferrara -->
       <div class="marquee__item">
         <img src="ferrara.PNG"
              alt="Ferrara"
-             class="partner-logo"
-             style="max-height: 80px; width: auto; display: block; margin: 0 auto;">
+             class="partner-logo">
       </div>
 
       <!-- Logo: eSmart -->
       <div class="marquee__item">
         <img src="eSmart.PNG"
              alt="eSmart"
-             class="partner-logo"
-             style="max-height: 80px; width: auto; display: block; margin: 0 auto;">
+             class="partner-logo">
       </div>
 
       <!-- Logo: Ministerio República Dominicana -->
       <div class="marquee__item">
         <img src="ministerio%20republica%20dom.PNG"
              alt="Ministerio República Dominicana"
-             class="partner-logo"
-             style="max-height: 80px; width: auto; display: block; margin: 0 auto;">
+             class="partner-logo">
       </div>
 
       <!-- Nuevos logos, sin duplicados -->
@@ -560,64 +686,56 @@ fidelizar clientes e incrementar la participación en el mercado.
       <div class="marquee__item">
         <img src="REDIA.jfif"
              alt="REDIA"
-             class="partner-logo"
-             style="max-height: 80px; width: auto; display: block; margin: 0 auto;">
+             class="partner-logo">
       </div>
 
       <!-- Logo: TURBSAS -->
       <div class="marquee__item">
         <img src="TURBSAS.jfif"
              alt="TURBSAS"
-             class="partner-logo"
-             style="max-height: 80px; width: auto; display: block; margin: 0 auto;">
+             class="partner-logo">
       </div>
 
       <!-- Logo: Coltornillos -->
       <div class="marquee__item">
         <img src="coltornillos.jfif"
              alt="Coltornillos"
-             class="partner-logo"
-             style="max-height: 80px; width: auto; display: block; margin: 0 auto;">
+             class="partner-logo">
       </div>
 
       <!-- Logo: Qlik -->
       <div class="marquee__item">
-        <img src="qlikh}.jfif"
+        <img src="qlik.jfif"
              alt="Qlik"
-             class="partner-logo"
-             style="max-height: 80px; width: auto; display: block; margin: 0 auto;">
+             class="partner-logo">
       </div>
 
       <!-- Logo: UNINORTE -->
       <div class="marquee__item">
         <img src="UNINORTE1.jfif"
              alt="UNINORTE"
-             class="partner-logo"
-             style="max-height: 80px; width: auto; display: block; margin: 0 auto;">
+             class="partner-logo">
       </div>
 
       <!-- Logo: Metrotel -->
       <div class="marquee__item">
         <img src="Metrotel.jfif"
              alt="Metrotel"
-             class="partner-logo"
-             style="max-height: 80px; width: auto; display: block; margin: 0 auto;">
+             class="partner-logo">
       </div>
 
       <!-- Logo: AT -->
       <div class="marquee__item">
         <img src="AT.jfif"
              alt="AT"
-             class="partner-logo"
-             style="max-height: 80px; width: auto; display: block; margin: 0 auto;">
+             class="partner-logo">
       </div>
 
       <!-- Logo: COLturbinas -->
       <div class="marquee__item">
         <img src="COLturbinas.jfif"
              alt="COLturbinas"
-             class="partner-logo"
-             style="max-height: 80px; width: auto; display: block; margin: 0 auto;">
+             class="partner-logo">
       </div>
 
     </div>
@@ -635,8 +753,8 @@ fidelizar clientes e incrementar la participación en el mercado.
       <div class="section__header section__header--light animate-on-scroll">
         <span class="section__label" data-i18n="contact.lets_talk">Hablemos</span>
         <h2 class="section__title" data-i18n="contact.title">Contáctenos</h2>
-        <p class="section__desc">
-         
+        <p class="section__desc" data-i18n="contact.desc">
+          Cuéntanos sobre tu proyecto y te responderemos lo antes posible.
         </p>
       </div>
 
@@ -650,7 +768,7 @@ fidelizar clientes e incrementar la participación en el mercado.
             </div>
             <div>
               <span class="contact__item-label"  data-i18n="contact.phone_label">Teléfono</span>
-              <a href="tel:[Teléfono]" class="contact__item-value">[+57 300 654 7315]</a>
+              <a href="tel:+573006547315" class="contact__item-value">+57 300 654 7315</a>
             </div>
           </div>
           <div class="contact__item">
@@ -659,7 +777,7 @@ fidelizar clientes e incrementar la participación en el mercado.
             </div>
             <div>
               <span class="contact__item-label" data-i18n="contact.email_label">Correo electrónico</span>
-              <a href="mailto:[Correo]" class="contact__item-value">[analitica@datelabi.com]</a>
+              <a href="mailto:analitica@datelabi.com" class="contact__item-value">analitica@datelabi.com</a>
             </div>
           </div>
           <div class="contact__item">
@@ -668,49 +786,57 @@ fidelizar clientes e incrementar la participación en el mercado.
             </div>
             <div>
               <span class="contact__item-label" data-i18n="contact.location_label">Ubicación</span>
-              <span class="contact__item-value">[Barranquilla, Colombia]</span>
+              <span class="contact__item-value" data-i18n="contact.location_value">Barranquilla, Colombia</span>
             </div>
           </div>
         </div>
 
       <!-- Form column -->
-<form class="contact__form" id="contactForm" action="https://formspree.io/f/xeebrrpk" method="POST">
+<form class="contact__form" id="contactForm" action="https://formspree.io/f/xkjralol" method="POST" novalidate>
   <div class="form__row">
     <div class="form__group">
-      <label for="name" class="form__label">Nombre completo</label>
-      <input type="text" id="name" name="name" class="form__input" placeholder="Tu nombre" required autocomplete="name" />
+      <label for="name" class="form__label" data-i18n="contact.form_name_label">Nombre completo</label>
+      <input type="text" id="name" name="name" class="form__input" placeholder="Tu nombre" data-i18n="contact.form_name_placeholder" required autocomplete="name" />
       <span class="form__error" id="nameError"></span>
     </div>
     <div class="form__group">
-      <label for="email" class="form__label">Correo electrónico</label>
-      <input type="email" id="email" name="email" class="form__input" placeholder="tu@correo.com" required autocomplete="email" />
+      <label for="email" class="form__label" data-i18n="contact.form_email_label">Correo electrónico</label>
+      <input type="email" id="email" name="email" class="form__input" placeholder="tu@correo.com" data-i18n="contact.form_email_placeholder" required autocomplete="email" />
       <span class="form__error" id="emailError"></span>
     </div>
   </div>
   <div class="form__group">
-    <label for="subject" class="form__label">Asunto</label>
-    <input type="text" id="subject" name="subject" class="form__input" placeholder="¿En qué podemos ayudarte?" required />
+    <label for="subject" class="form__label" data-i18n="contact.form_subject_label">Asunto</label>
+    <input type="text" id="subject" name="subject" class="form__input" placeholder="¿En qué podemos ayudarte?" data-i18n="contact.form_subject_placeholder" required />
       <span class="form__error" id="subjectError"></span>
   </div>
   <div class="form__group">
-    <label for="message" class="form__label">Mensaje</label>
-    <textarea id="message" name="message" class="form__textarea" rows="5" placeholder="Cuéntanos sobre tu proyecto..." required></textarea>
+    <label for="message" class="form__label" data-i18n="contact.form_message_label">Mensaje</label>
+    <textarea id="message" name="message" class="form__textarea" rows="5" placeholder="Cuéntanos sobre tu proyecto..." data-i18n="contact.form_message_placeholder" required></textarea>
     <span class="form__error" id="messageError"></span>
   </div>
 
-  <!-- reCAPTCHA v2 -->
+  <!-- Campo trampa anti-spam (Formspree): los humanos no lo ven, los bots lo llenan -->
+  <input type="text" name="_gotcha" class="form__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <!-- reCAPTCHA v2
+       Clave del sitio real de Datela BI (https://www.google.com/recaptcha/admin). -->
   <div class="form__group form__group--recaptcha">
-    <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" data-theme="dark" data-size="normal"></div>
+    <div class="g-recaptcha" data-sitekey="6LdfwzguAAAAAKZWBe7DVhW-mlCxncHGW00Y-6A1" data-theme="dark" data-size="normal"></div>
     <span class="form__error" id="recaptchaError"></span>
   </div>
 
   <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
-    Enviar mensaje
+    <span data-i18n="contact.form_submit_button">Enviar mensaje</span>
     <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>
   </button>
   <p class="form__notice" id="formNotice" aria-live="polite" role="alert"></p>
-  <p class="form__disclaimer">Protegido por reCAPTCHA y sujeto a la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de privacidad</a> y <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Términos de servicio</a> de Google.</p>
+  <p class="form__disclaimer" data-i18n="contact.form_disclaimer">Protegido por reCAPTCHA y sujeto a la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de privacidad</a> y <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Términos de servicio</a> de Google.</p>
 </form>
+
+      </div><!-- /contact__layout -->
+    </div><!-- /container -->
+  </section>
 
   <!-- ===========================
        FOOTER
@@ -721,18 +847,9 @@ fidelizar clientes e incrementar la participación en el mercado.
       <!-- Brand -->
       <div class="footer__brand">
         <a href="#" class="navbar__logo footer__logo" aria-label="Datela BI - Inicio">
-          <span class="logo__icon">
-            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect width="32" height="32" rx="8" fill="#00A4E4"/>
-              <path d="M8 22 L16 10 L24 22" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="16" cy="10" r="2.5" fill="white"/>
-              <circle cx="8" cy="22" r="2.5" fill="white"/>
-              <circle cx="24" cy="22" r="2.5" fill="white"/>
-            </svg>
-          </span>
-          <span class="logo__text">Datela <strong>BI</strong></span>
+          <img src="logo-datela-bi-blanco.png" alt="Datela BI" class="footer__logo-img" width="168" height="44">
         </a>
-        <p class="footer__tagline">Business Intelligence &amp; Analytics</p>
+        <p class="footer__tagline" data-i18n="footer.tagline">Business Intelligence &amp; Analytics</p>
         <div class="footer__social">
           <a href="#" class="social-btn social-btn--sm" aria-label="LinkedIn de Datela BI">
             <i class="ph ph-linkedin-logo" aria-hidden="true"></i>
@@ -752,31 +869,31 @@ fidelizar clientes e incrementar la participación en el mercado.
       <!-- Links -->
       <nav class="footer__nav" aria-label="Navegación del footer">
         <div class="footer__col">
-          <h4 class="footer__col-title">Empresa</h4>
+          <h4 class="footer__col-title" data-i18n="footer.company_title">Empresa</h4>
           <ul class="footer__list">
-            <li><a href="#quienes-somos">¿Quiénes Somos?</a></li>
-            <li><a href="#equipo">Equipo</a></li>
-            <li><a href="#aliados">Aliados</a></li>
+            <li><a href="#quienes-somos" data-i18n="footer.company_about">¿Quiénes Somos?</a></li>
+            <li><a href="#equipo" data-i18n="footer.company_team">Equipo</a></li>
+            <li><a href="#aliados" data-i18n="footer.company_partners">Aliados</a></li>
           </ul>
         </div>
         <div class="footer__col">
-          <h4 class="footer__col-title">Servicios</h4>
+          <h4 class="footer__col-title" data-i18n="footer.services_title">Servicios</h4>
           <ul class="footer__list">
-            <li><a href="#servicios">Servicio 1</a></li>
-            <li><a href="#servicios">Servicio 2</a></li>
-            <li><a href="#servicios">Servicio 3</a></li>
+            <li><a href="#servicios" data-i18n="footer.service1">Business Intelligence</a></li>
+            <li><a href="#servicios" data-i18n="footer.service2">Ingeniería de Datos</a></li>
+            <li><a href="#servicios" data-i18n="footer.service3">IA &amp; Automatización</a></li>
           </ul>
         </div>
         <div class="footer__col">
-          <h4 class="footer__col-title">Contacto</h4>
+          <h4 class="footer__col-title" data-i18n="footer.contact_title">Contacto</h4>
           <ul class="footer__list footer__list--contact">
             <li>
               <i class="ph ph-phone" aria-hidden="true"></i>
-              <a href="tel:[Teléfono]">[Teléfono]</a>
+              <a href="tel:+573006547315">+57 300 654 7315</a>
             </li>
             <li>
               <i class="ph ph-envelope" aria-hidden="true"></i>
-              <a href="mailto:[Correo]">[Correo]</a>
+              <a href="mailto:analitica@datelabi.com">analitica@datelabi.com</a>
             </li>
           </ul>
         </div>
@@ -786,11 +903,11 @@ fidelizar clientes e incrementar la participación en el mercado.
 
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
-        <p>&copy; <span id="year"></span> Datela BI S.A.S. Todos los derechos reservados.</p>
+        <p>&copy; <span id="year"></span> <span data-i18n="footer.copyright_text">Datela BI S.A.S. Todos los derechos reservados.</span></p>
         <p>
-          <a href="#">Política de privacidad</a>
+          <a href="#" data-i18n="footer.privacy_policy">Política de privacidad</a>
           <span aria-hidden="true"> · </span>
-          <a href="#">Términos de uso</a>
+          <a href="#" data-i18n="footer.terms_of_use">Términos de uso</a>
         </p>
       </div>
     </div>
@@ -800,6 +917,18 @@ fidelizar clientes e incrementar la participación en el mercado.
   <button class="back-to-top" id="backToTop" aria-label="Volver al inicio">
     <i class="ph ph-arrow-up" aria-hidden="true"></i>
   </button>
+
+  <!-- Flechas del equipo: funcionan aunque falte main.js -->
+  <script>
+    (function () {
+      var slider = document.getElementById('teamSlider');
+      var next = document.getElementById('teamNext');
+      var prev = document.getElementById('teamPrev');
+      if (!slider || !next || !prev) return;
+      next.onclick = function () { slider.scrollLeft += slider.offsetWidth; };
+      prev.onclick = function () { slider.scrollLeft -= slider.offsetWidth; };
+    })();
+  </script>
 
   <script src="main.js"></script>
 </body>
