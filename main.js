@@ -6,6 +6,7 @@ const translations = {
     'nav.contacto': 'Contáctenos',
     'hero.title': 'Transforma tus datos en <span class="text-highlight">decisiones estratégicas</span>',
     'hero.subtitle': 'En Datela BI ayudamos a las empresas a convertir datos en decisiones inteligentes.',
+    'hero.badge': 'Business Intelligence &amp; Analytics',
     'hero.cta_primary': 'Más información',
     'hero.cta_secondary': 'Conocer la empresa',
     'hero.stat1-label': 'Inteligencia de Negocios',
@@ -42,6 +43,22 @@ const translations = {
     'team.ceo_role': 'CEO & FUNDADOR',
     'team.ceo_name': 'Roque Maldonado',
     'team.ceo_description': 'Científico de Datos — MinTIC',
+    'team.roque_maldonado_name': 'Ing. Roque Maldonado Insignares',
+    'team.roque_maldonado_role': 'Fundador & CEO',
+    'team.member_2_role': 'Data Scientist & Cloud Architect',
+    'team.member_3_role': 'DATA ENGINEER',
+    'team.member_4_role': 'INGENIERO DE DATOS',
+    'team.member_5_role': 'Data Infrastructure & Analytic Engineer',
+    'team.member_6_role': 'DATA ENGINEER',
+    'team.member_7_role': 'LOGISTICS & BI SPECIALIST',
+    'team.member_8_role': 'Senior Qlik developer & BI Consulting',
+    'team.member_9_role': 'DB ADMIN & DATA ANALYST',
+    'team.member_10_role': 'Data Engineer Jr & BI',
+    'team.member_11_role': 'BI Engineer & MBA',
+    'team.member_12_role': 'DATA ENGINEER & DATA SCIENTIST',
+    'team.member_13_role': 'Analista de Negocios BI',
+    'team.prev': 'Anterior',
+    'team.next': 'Siguiente',
     'team.ceo_bio': `ROQUE MALDONADO INSIGNARES. Barranquilla. Ingeniero de Sistemas, especialista en Gerencia de Sistemas de Información, científico de datos MinTIC, líder en IA y arquitecto de soluciones autónomas de decisión. CEO fundador de Datela BI S.A.S. y líder de Data Inspirers Community. Cuenta con 32 años de experiencia empresarial, más de 21 años como docente universitario y una sólida trayectoria en Business Intelligence, transformación analítica, migración a la nube y cultura data-driven. Actualmente se desempeña como Director Nacional de BI en Olímpica S.A., donde ha liderado proyectos de optimización del abastecimiento, automatización, inteligencia competitiva de precios y analítica avanzada. Es experto en ecosistemas Qlik, AWS, Apache Airflow, procesos ETL, modelos RFM, Churn, agentes de IA, lenguaje natural e ingeniería de prompts.`,
     'team.member_2_bio': 'Magíster en Ciencia de Datos. Especializado en la definición de arquitecturas corporativas (Data Lake, Data Lakehouse) alineadas a la estrategia de negocio. Expertise: Ecosistema AWS (S3, Glue, Redshift, Athena, SageMaker, Bedrock), PySpark, ClickHouse y Databricks.',
     'team.member_3_bio': 'Especialista en la resolución de problemas complejos de integración de datos, modelamiento dimensional y diseño de infraestructuras Datalakehouse. Expertise: GCP, AWS (Step Functions, Glue), Apache Airflow, Python avanzado, PySpark, PostgreSQL y Redshift.',
@@ -59,6 +76,7 @@ const translations = {
     'partners.title': 'Aliados & Clientes',
     'contact.lets_talk': 'HABLEMOS',
     'contact.title': 'Contáctanos',
+    'contact.desc': 'Cuéntanos sobre tu proyecto y te responderemos lo antes posible.',
     'contact.phone_label': 'Teléfono',
     'contact.email_label': 'Correo Electrónico',
     'contact.location_label': 'Ubicación',
@@ -73,18 +91,28 @@ const translations = {
     'contact.form_message_placeholder': 'Cuéntanos sobre tu proyecto...', 
     'contact.form_robot_label': 'No soy un robot',
     'contact.form_submit_button': 'Enviar Mensaje',
+    'contact.form_disclaimer': 'Protegido por reCAPTCHA y sujeto a la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de privacidad</a> y <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Términos de servicio</a> de Google.',
+    'form.required': 'Este campo es obligatorio.',
+    'form.invalid_email': 'Escribe un correo válido (ej.: nombre@empresa.com).',
+    'form.recaptcha': 'Marca la casilla "No soy un robot".',
+    'form.fix_errors': 'Por favor, corrige los errores en el formulario.',
+    'form.sending': 'Enviando...',
+    'form.success': '✓ ¡Mensaje enviado exitosamente! Te responderemos pronto.',
+    'form.error': '✗ No se pudo enviar el mensaje. Inténtalo de nuevo o escríbenos a analitica@datelabi.com.',
     'footer.copyright': '&copy; <span id="year"></span> Datela BI S.A.S. Todos los derechos reservados.',
     'footer.company_title': 'Empresa',
     'footer.company_about': '¿Quiénes Somos?',
     'footer.company_team': 'Equipo',
     'footer.company_partners': 'Aliados',
     'footer.services_title': 'Servicios',
-    'footer.service1': 'Servicio 1',
-    'footer.service2': 'Servicio 2',
-    'footer.service3': 'Servicio 3',
+    'footer.tagline': 'Business Intelligence &amp; Analytics',
+    'footer.copyright_text': 'Datela BI S.A.S. Todos los derechos reservados.',
+    'footer.service1': 'Business Intelligence',
+    'footer.service2': 'Ingeniería de Datos',
+    'footer.service3': 'IA &amp; Automatización',
     'footer.contact_title': 'Contacto',
-    'footer.contact_phone': '[Teléfono]',
-    'footer.contact_email': '[Correo]',
+    'footer.contact_phone': '+57 300 654 7315',
+    'footer.contact_email': 'analitica@datelabi.com',
     'footer.privacy_policy': 'Política de privacidad',
     'footer.terms_of_use': 'Términos de uso',
     'privacy_modal.title': 'Política de Tratamiento de Datos Personales',
@@ -99,6 +127,7 @@ const translations = {
     'nav.contacto': 'Contact Us',
     'hero.title': 'Transform your data into <span class="text-highlight">strategic decisions</span>',
     'hero.subtitle': 'At Datela BI we help companies turn data into intelligent decisions.',
+    'hero.badge': 'Business Intelligence &amp; Analytics',
     'hero.cta_primary': 'Learn more',
     'hero.cta_secondary': 'About the company',
     'hero.stat1-label': 'Business Intelligence',
@@ -135,6 +164,22 @@ const translations = {
     'team.ceo_role': 'CEO & FOUNDER',
     'team.ceo_name': 'Roque Maldonado',
     'team.ceo_description': 'Data Scientist — MinTIC',
+    'team.roque_maldonado_name': 'Eng. Roque Maldonado Insignares',
+    'team.roque_maldonado_role': 'Founder & CEO',
+    'team.member_2_role': 'Data Scientist & Cloud Architect',
+    'team.member_3_role': 'DATA ENGINEER',
+    'team.member_4_role': 'DATA ENGINEER',
+    'team.member_5_role': 'Data Infrastructure & Analytic Engineer',
+    'team.member_6_role': 'DATA ENGINEER',
+    'team.member_7_role': 'LOGISTICS & BI SPECIALIST',
+    'team.member_8_role': 'Senior Qlik Developer & BI Consulting',
+    'team.member_9_role': 'DB ADMIN & DATA ANALYST',
+    'team.member_10_role': 'Data Engineer Jr & BI',
+    'team.member_11_role': 'BI Engineer & MBA',
+    'team.member_12_role': 'DATA ENGINEER & DATA SCIENTIST',
+    'team.member_13_role': 'BI Business Analyst',
+    'team.prev': 'Previous',
+    'team.next': 'Next',
     'team.ceo_bio': `ROQUE MALDONADO INSIGNARES. Barranquilla. Systems Engineer, specialist in Information Systems Management, MinTIC Data Scientist, AI leader, and solutions architect focused on orchestrating autonomous decision-making ecosystems and democratizing analytics. Founder and CEO of Datela BI S.A.S. and leader of the Data Inspirers Community. He has 32 years of corporate leadership experience, more than 21 years as a university professor, and extensive expertise in Business Intelligence, analytical transformation, cloud migration, and data-driven culture. He currently serves as National BI Director at Olímpica S.A., where he has led projects involving supply-chain optimization, process automation, competitive pricing intelligence, and advanced analytics. His expertise includes Qlik ecosystems, AWS, Apache Airflow, ETL processes, RFM and churn models, AI agents, natural language processing, and prompt engineering.`,
     'team.member_2_bio': 'Master in Data Science. Specialized in defining corporate architectures (Data Lake, Data Lakehouse) aligned with business strategy. Expertise: AWS Ecosystem (S3, Glue, Redshift, Athena, SageMaker, Bedrock), PySpark, ClickHouse, and Databricks.',
     'team.member_3_bio': 'Specialist in solving complex data integration problems, dimensional modeling, and Datalakehouse infrastructure design. Expertise: GCP, AWS (Step Functions, Glue), Apache Airflow, advanced Python, PySpark, PostgreSQL, and Redshift.',
@@ -152,6 +197,7 @@ const translations = {
     'partners.title': 'Partners & Clients',
     'contact.lets_talk': 'LET\'S TALK',
     'contact.title': 'Contact Us',
+    'contact.desc': 'Tell us about your project and we will get back to you as soon as possible.',
     'contact.phone_label': 'Phone',
     'contact.email_label': 'Email',
     'contact.location_label': 'Location',
@@ -166,18 +212,28 @@ const translations = {
     'contact.form_message_placeholder': 'Tell us about your project...', 
     'contact.form_robot_label': 'I\'m not a robot',
     'contact.form_submit_button': 'Send Message',
+    'contact.form_disclaimer': 'Protected by reCAPTCHA and subject to the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a>.',
+    'form.required': 'This field is required.',
+    'form.invalid_email': 'Enter a valid email (e.g. name@company.com).',
+    'form.recaptcha': 'Please check the "I\'m not a robot" box.',
+    'form.fix_errors': 'Please fix the errors in the form.',
+    'form.sending': 'Sending...',
+    'form.success': '✓ Message sent successfully! We will get back to you soon.',
+    'form.error': '✗ The message could not be sent. Please try again or email us at analitica@datelabi.com.',
     'footer.copyright': '&copy; <span id="year"></span> Datela BI S.A.S. All rights reserved.',
     'footer.company_title': 'Company',
     'footer.company_about': 'About Us',
     'footer.company_team': 'Team',
     'footer.company_partners': 'Partners',
     'footer.services_title': 'Services',
-    'footer.service1': 'Service 1',
-    'footer.service2': 'Service 2',
-    'footer.service3': 'Service 3',
+    'footer.tagline': 'Business Intelligence &amp; Analytics',
+    'footer.copyright_text': 'Datela BI S.A.S. All rights reserved.',
+    'footer.service1': 'Business Intelligence',
+    'footer.service2': 'Data Engineering',
+    'footer.service3': 'AI &amp; Automation',
     'footer.contact_title': 'Contact',
-    'footer.contact_phone': '[Phone]',
-    'footer.contact_email': '[Email]',
+    'footer.contact_phone': '+57 300 654 7315',
+    'footer.contact_email': 'analitica@datelabi.com',
     'footer.privacy_policy': 'Privacy Policy',
     'footer.terms_of_use': 'Terms of Use',
     'privacy_modal.title': 'Personal Data Processing Policy',
@@ -197,6 +253,13 @@ const $$ = (selector, ctx = document) => ctx.querySelectorAll(selector);
 const onReady = (fn) => {
   if (document.readyState !== 'loading') fn();
   else document.addEventListener('DOMContentLoaded', fn);
+};
+
+// Devuelve el texto traducido al idioma actual (o español si falta la clave)
+const getLang = () => (document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'es');
+const t = (key) => {
+  const lang = getLang();
+  return (translations[lang] && translations[lang][key]) || translations.es[key] || key;
 };
 
 /* ============================================================
@@ -400,18 +463,24 @@ const initContactForm = () => {
     if (!field || !error) return true;
 
     let isValid = true;
+    let message = '';
     if (!field.value.trim()) {
       isValid = false;
+      message = t('form.required');
     } else if (id === 'email') {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      isValid = emailRegex.test(field.value);
+      isValid = emailRegex.test(field.value.trim());
+      if (!isValid) message = t('form.invalid_email');
     }
 
     field.classList.toggle('field--error', !isValid);
+    error.textContent = message;
     return isValid;
   };
 
-  $$('.form__field', form).forEach((field) => {
+  const recaptchaError = $('#recaptchaError', form);
+
+  $$('.form__input, .form__textarea', form).forEach((field) => {
     field.addEventListener('blur', () => validateField(field.id));
     field.addEventListener('input', () => {
       if (field.classList.contains('field--error')) {
@@ -428,30 +497,125 @@ const initContactForm = () => {
     const isSubjectValid = validateField('subject');
     const isMessageValid = validateField('message');
 
-    if (!isNameValid || !isEmailValid || !isSubjectValid || !isMessageValid) {
-      notice.textContent = 'Por favor, corrige los errores en el formulario.';
+    // reCAPTCHA: la casilla "No soy un robot" tiene que estar marcada
+    const recaptchaToken = (typeof grecaptcha !== 'undefined' && grecaptcha.getResponse) ? grecaptcha.getResponse() : '';
+    const isRecaptchaValid = Boolean(recaptchaToken);
+    if (recaptchaError) recaptchaError.textContent = isRecaptchaValid ? '' : t('form.recaptcha');
+
+    if (!isNameValid || !isEmailValid || !isSubjectValid || !isMessageValid || !isRecaptchaValid) {
+      notice.textContent = t('form.fix_errors');
       notice.style.color = '#FF6B6B';
       return;
     }
 
     submitBtn.disabled = true;
     const originalHTML = submitBtn.innerHTML;
-    submitBtn.innerHTML = 'Enviando...';
+    submitBtn.innerHTML = t('form.sending');
+    notice.textContent = '';
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      notice.textContent = '✓ ¡Mensaje enviado exitosamente!';
-      notice.style.color = 'var(--color-cyan)';
+      // Envío real a Formspree (la URL está en el action del <form>)
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form), // incluye g-recaptcha-response y el campo trampa _gotcha
+        headers: { 'Accept': 'application/json' },
+      });
+
+      if (!response.ok) {
+        let detail = '';
+        try {
+          const data = await response.json();
+          if (data && data.errors) detail = data.errors.map((err) => err.message).join(' ');
+        } catch (_) { /* respuesta sin JSON */ }
+        throw new Error(detail || `HTTP ${response.status}`);
+      }
+
+      notice.textContent = t('form.success');
+      notice.style.color = 'var(--color-accent)';
       form.reset();
-      setTimeout(() => { notice.textContent = ''; }, 6000);
+      if (typeof grecaptcha !== 'undefined' && grecaptcha.reset) grecaptcha.reset();
+      setTimeout(() => { notice.textContent = ''; }, 8000);
     } catch (error) {
-      notice.textContent = '✗ Error al enviar el mensaje.';
+      console.error('[Datela BI] Error al enviar el formulario:', error);
+      notice.textContent = t('form.error');
       notice.style.color = '#FF6B6B';
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalHTML;
     }
   });
+};
+
+/* ============================================================
+   7b. reCAPTCHA EN EL IDIOMA SELECCIONADO
+============================================================ */
+
+const loadRecaptcha = () => {
+  if (document.querySelector('script[data-recaptcha]')) return;
+  const lang = localStorage.getItem('selectedLanguage') || 'es';
+  const script = document.createElement('script');
+  script.src = `https://www.google.com/recaptcha/api.js?hl=${lang}`;
+  script.async = true;
+  script.defer = true;
+  script.setAttribute('data-recaptcha', '');
+  document.head.appendChild(script);
+};
+
+const setRecaptchaLanguage = (lang) => {
+  const iframe = document.querySelector('.g-recaptcha iframe');
+  if (!iframe) return; // todavía no carga: loadRecaptcha ya usa el idioma guardado
+  const src = iframe.getAttribute('src') || '';
+  if (/[?&]hl=/.test(src)) {
+    iframe.setAttribute('src', src.replace(/([?&]hl=)[^&]*/, `$1${lang}`));
+  } else {
+    iframe.setAttribute('src', `${src}&hl=${lang}`);
+  }
+};
+
+/* ============================================================
+   7c. MARQUESINA DE ALIADOS (duplica los logos para un giro continuo)
+============================================================ */
+
+const initMarquee = () => {
+  const track = $('.marquee__track');
+  if (!track || track.dataset.duplicated) return;
+  Array.from(track.children).forEach((item) => {
+    const clone = item.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    track.appendChild(clone);
+  });
+  track.dataset.duplicated = 'true';
+};
+
+/* ============================================================
+   7d. AJUSTES AL CAMBIAR DE IDIOMA (complementa el selector, no lo modifica)
+============================================================ */
+
+const applyLangExtras = (lang) => {
+  // aria-labels traducibles (botones del slider)
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-aria');
+    if (translations[lang] && translations[lang][key]) el.setAttribute('aria-label', translations[lang][key]);
+  });
+
+  // Recalcula la altura del panel abierto del acordeón (el texto cambia de largo)
+  $$('.accordion__item.is-open').forEach((item) => openAccordionItem(item));
+
+  // Limpia los mensajes del formulario (estaban en el idioma anterior)
+  $$('.form__error').forEach((el) => { el.textContent = ''; });
+  $$('.field--error').forEach((el) => el.classList.remove('field--error'));
+  const formNotice = $('#formNotice');
+  if (formNotice) formNotice.textContent = '';
+
+  // reCAPTCHA en el mismo idioma
+  setRecaptchaLanguage(lang);
+};
+
+const initLangExtras = () => {
+  $$('.lang-btn').forEach((btn) => {
+    btn.addEventListener('click', () => applyLangExtras(btn.dataset.lang));
+  });
+  applyLangExtras(getLang());
 };
 
 /* ============================================================
@@ -537,13 +701,16 @@ onReady(() => {
   initScrollAnimations();
   initBackToTop();
   initLangSwitcher();
+  initLangExtras();
+  loadRecaptcha();
   initContactForm();
+  initMarquee();
   initFooterYear();
   initSmoothScroll();
   initActiveNavLink();
   initSpinnerAnimation();
 
-  console.info('%c Datela BI S.A.S. — Landing Page v2.0 ', 'background:#0B2046;color:#00A4E4;font-weight:bold;padding:4px 8px;border-radius:4px;');
+  console.info('%c Datela BI S.A.S. — Landing Page v2.0 ', 'background:#292259;color:#F24A19;font-weight:bold;padding:4px 8px;border-radius:4px;');
 });
 
 // --- Lógica del Slider de Equipo ---
@@ -561,5 +728,30 @@ document.addEventListener('DOMContentLoaded', () => {
       // Mueve el slider hacia atrás
       slider.scrollLeft -= slider.offsetWidth;
     };
+  }
+
+  // Puntos del slider (uno por integrante)
+  const dotsWrap = document.getElementById('teamDots');
+  if (slider && dotsWrap) {
+    const slides = slider.querySelectorAll('.team__slide');
+    dotsWrap.innerHTML = '';
+    slides.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot' + (index === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `${index + 1} / ${slides.length}`);
+      dot.addEventListener('click', () => {
+        slider.scrollLeft = index * slider.offsetWidth;
+      });
+      dotsWrap.appendChild(dot);
+    });
+
+    const updateDots = () => {
+      const current = Math.round(slider.scrollLeft / slider.offsetWidth);
+      dotsWrap.querySelectorAll('.dot').forEach((dot, index) => {
+        dot.classList.toggle('active', index === current);
+      });
+    };
+    slider.addEventListener('scroll', () => window.requestAnimationFrame(updateDots), { passive: true });
   }
 });
